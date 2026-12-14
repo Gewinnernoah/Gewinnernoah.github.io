@@ -21,7 +21,7 @@ window.ARCADE_ADS = {
   provider: "adsense",
 
   // Deine Publisher-ID, z. B. "ca-pub-1234567890123456".
-  client: "",
+  client: "ca-pub-5232242493695691",
 
   // Slot-IDs aus AdSense (Anzeigenblöcke), pro Fläche eine.
   slots: {

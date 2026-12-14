@@ -10,6 +10,7 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | `index.html` | Startseite mit allen Spielen |
 | `styles.css` | Das ganze Design, keine externen Schriften |
 | `ads.config.js` | Werbe-Konfiguration (Publisher-ID, Slots, Ersatz-Inhalte) |
+| `ads.txt` | Freigabe der Publisher-ID für Google AdSense |
 | `ads.js` | Startseite: lädt AdSense erst nach Zustimmung, sonst eigener Hinweis |
 | `arcade-ads.js` | Spielseiten: gleiche Einwilligung und Konfiguration wie die Startseite |
 | `spielstaende.html` | Spielstände als Code sichern und auf ein anderes Gerät bringen |
@@ -85,8 +86,8 @@ Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
    - `client` auf die eigene Publisher-ID setzen (`ca-pub-…`),
    - in `slots` die IDs der Anzeigenblöcke eintragen (`top`, `inline`, `bottom`,
      optional `menu` für die Spielmenüs).
-3. `ads.txt.example` in `ads.txt` umbenennen und die Publisher-ID einsetzen.
-   Die Datei muss im Wurzelverzeichnis der Domain liegen — hier ist sie das.
+3. Die Datei `ads.txt` liegt bereits mit der Publisher-ID im
+   Wurzelverzeichnis der Domain. Bei einer neuen ID nur diese Zeile anpassen.
 4. Für Besucher aus der EU, dem UK und der Schweiz: in AdSense unter
    „Datenschutz & Messaging“ eine von Google zertifizierte
    Einwilligungsplattform (CMP) aktivieren. Ohne CMP liefert AdSense dort nur
@@ -103,7 +104,7 @@ Es wird dann kein Werbe-Skript geladen.
 - [ ] `impressum.html`: Anschrift und E-Mail einsetzen.
 - [ ] AdSense-Konto anlegen und IDs eintragen.
 - [ ] Zertifizierte CMP in AdSense aktivieren (EU/UK/CH).
-- [ ] `ads.txt` aus der Vorlage erzeugen.
+- [x] `ads.txt` aus der Vorlage erzeugen.
 - [ ] Prüfen, ob die Spiele unter ihrem Unterpfad laden (relative Pfade!).
 
 ## Lokal ansehen
