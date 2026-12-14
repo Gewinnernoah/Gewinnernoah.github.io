@@ -118,8 +118,15 @@
   }
 
   function choose(value) {
+    var wasAds = consent === "ads";
     consent = value;
     store(value);
+    // AdSense cannot be unloaded in place. Reload so a withdrawn consent
+    // really stops the ad script and its requests.
+    if (wasAds && value !== "ads") {
+      window.location.reload();
+      return;
+    }
     syncBanner();
     renderAll();
   }
@@ -140,15 +147,13 @@
       var opener = event.target.closest("[data-consent-open]");
       if (!opener) return;
       event.preventDefault();
-      consent = null;
       try {
         window.localStorage.removeItem(STORAGE_KEY);
       } catch (err) {
         /* ignore */
       }
-      syncBanner();
-      renderAll();
-      if (banner) banner.scrollIntoView({ block: "nearest" });
+      // Start clean without the ad script, then show the banner again.
+      window.location.reload();
     });
   }
 
