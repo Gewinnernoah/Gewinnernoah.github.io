@@ -38,6 +38,7 @@
         settings: "Werbe-Einstellungen",
         later: "Später änderbar unter „Werbe-Einstellungen“",
         privacy: "Datenschutz",
+        imprint: "Impressum",
         adLabel: "ANZEIGE",
         promoKicker: "AUS DER ARCADE",
         promoText: "Kostenlos im Browser. Kein Download, keine Anmeldung.",
@@ -53,6 +54,7 @@
         settings: "Ad settings",
         later: "Change this later under \u201cAd settings\u201d",
         privacy: "Privacy",
+        imprint: "Imprint",
         adLabel: "ADVERTISEMENT",
         promoKicker: "MORE FROM THE ARCADE",
         promoText: "Free in your browser. No download, no login.",
@@ -117,17 +119,24 @@
     "gap:12px 20px;flex-wrap:wrap}",
     ".arcade-promo-copy{min-width:0;flex:1 1 260px}",
     ".arcade-ad-foot{display:flex;align-items:center;gap:14px;margin:0;flex-wrap:wrap}",
-    ".arcade-ad-foot--live{justify-content:flex-end;margin-top:4px}",
     ".arcade-promo-cta{font-size:11px;font-weight:700;letter-spacing:.06em;",
     "color:var(--arcade-accent);text-decoration:none}",
     ".arcade-promo-cta:hover{text-decoration:underline}",
-    ".arcade-ad-settings{appearance:none;-webkit-appearance:none;margin:0;padding:2px 0;",
-    "border:0;background:none;color:rgba(245,241,232,.42);font-family:inherit;",
-    "font-size:10px;line-height:1.4;font-weight:500;letter-spacing:.03em;",
+    ".arcade-ad-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;",
+    "margin-top:9px;font-size:11px;line-height:1.45;",
+    "color:rgba(245,241,232,.62)}",
+    ".arcade-ad-meta a{color:inherit;text-decoration:none;",
+    "border-bottom:1px solid rgba(245,241,232,.28)}",
+    ".arcade-ad-meta a:hover{color:#fff8ea;border-bottom-color:currentColor}",
+    ".arcade-ad-dot{color:rgba(245,241,232,.25)}",
+    ".arcade-ad-settings{appearance:none;-webkit-appearance:none;margin:0;",
+    "padding:0;border:0;border-bottom:1px solid rgba(245,241,232,.28);",
+    "background:none;color:inherit;font-family:inherit;font-size:11px;",
+    "line-height:1.45;font-weight:400;letter-spacing:normal;",
     "text-decoration:none;cursor:pointer;text-transform:none}",
-    ".arcade-ad-settings:hover{color:rgba(245,241,232,.8);text-decoration:underline}",
+    ".arcade-ad-settings:hover{color:#fff8ea;border-bottom-color:currentColor}",
     ".arcade-ad-settings:focus-visible{outline:2px solid var(--arcade-accent);",
-    "outline-offset:3px;border-radius:4px}",
+    "outline-offset:3px;border-radius:3px}",
     ".arcade-consent{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;",
     "justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));",
     "pointer-events:none;font-family:ui-sans-serif,system-ui,-apple-system,",
@@ -245,6 +254,24 @@
     return button;
   }
 
+  function metaRow() {
+    var meta = el("div", "arcade-ad-meta");
+    var privacy = el("a", "", text.privacy);
+    privacy.href = "/datenschutz.html";
+    privacy.target = "_blank";
+    privacy.rel = "noopener";
+    var imprint = el("a", "", text.imprint);
+    imprint.href = "/impressum.html";
+    imprint.target = "_blank";
+    imprint.rel = "noopener";
+    meta.appendChild(privacy);
+    meta.appendChild(el("span", "arcade-ad-dot", "·"));
+    meta.appendChild(imprint);
+    meta.appendChild(el("span", "arcade-ad-dot", "·"));
+    meta.appendChild(settingsButton());
+    return meta;
+  }
+
   function promoForPage() {
     var path = window.location.pathname;
     var list = PROMOS.filter(function (promo) {
@@ -352,10 +379,8 @@
       copy.appendChild(el("p", "arcade-promo-title", "Arcade"));
       copy.appendChild(el("p", "arcade-promo-text", text.promoText));
       row.appendChild(copy);
-      var footOnly = el("div", "arcade-ad-foot");
-      footOnly.appendChild(settingsButton());
-      row.appendChild(footOnly);
       host.appendChild(row);
+      host.appendChild(metaRow());
       return;
     }
 
@@ -367,10 +392,10 @@
     var link = el("a", "arcade-promo-cta", text.promoButton + " →");
     link.href = promo.href;
     foot.appendChild(link);
-    foot.appendChild(settingsButton());
     row.appendChild(foot);
 
     host.appendChild(row);
+    host.appendChild(metaRow());
   }
 
   function renderAd(host, unit) {
@@ -390,9 +415,7 @@
     body.appendChild(ins);
     host.appendChild(body);
 
-    var foot = el("div", "arcade-ad-foot arcade-ad-foot--live");
-    foot.appendChild(settingsButton());
-    host.appendChild(foot);
+    host.appendChild(metaRow());
 
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});

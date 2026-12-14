@@ -68,7 +68,12 @@ Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
      optional `menu` für die Spielmenüs).
 3. `ads.txt.example` in `ads.txt` umbenennen und die Publisher-ID einsetzen.
    Die Datei muss im Wurzelverzeichnis der Domain liegen — hier ist sie das.
-4. Prüfen: Bei „Zustimmen“ lädt `pagead2.googlesyndication.com`, bei
+4. Für Besucher aus der EU, dem UK und der Schweiz: in AdSense unter
+   „Datenschutz & Messaging“ eine von Google zertifizierte
+   Einwilligungsplattform (CMP) aktivieren. Ohne CMP liefert AdSense dort nur
+   eingeschränkte Anzeigen. Der eigene Hinweis auf den Spielseiten ersetzt
+   diese CMP nicht.
+5. Prüfen: Bei „Zustimmen“ lädt `pagead2.googlesyndication.com`, bei
    „Nur nötige“ wird nichts geladen.
 
 Solange `client` leer ist, zeigt jede Fläche einen eigenen Hinweis auf ein Spiel.
@@ -78,6 +83,7 @@ Es wird dann kein Werbe-Skript geladen.
 
 - [ ] `impressum.html`: Anschrift und E-Mail einsetzen.
 - [ ] AdSense-Konto anlegen und IDs eintragen.
+- [ ] Zertifizierte CMP in AdSense aktivieren (EU/UK/CH).
 - [ ] `ads.txt` aus der Vorlage erzeugen.
 - [ ] Prüfen, ob die Spiele unter ihrem Unterpfad laden (relative Pfade!).
 

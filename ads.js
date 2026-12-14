@@ -6,6 +6,7 @@
   "use strict";
 
   var cfg = window.ARCADE_ADS || {};
+  // Same key and choices as /arcade-ads.js on the game pages.
   var STORAGE_KEY = "arcade.consent.v1";
   var slots = Array.prototype.slice.call(document.querySelectorAll("[data-ad-slot]"));
   var banner = document.querySelector("[data-consent]");
