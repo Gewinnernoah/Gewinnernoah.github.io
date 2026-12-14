@@ -97,9 +97,9 @@ Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
 5. Prüfen: Bei „Zustimmen“ lädt `pagead2.googlesyndication.com`, bei
    „Nur nötige“ wird nichts geladen.
 
-Alle drei Flächen der Startseite und die Spielmenüs zeigen jetzt echte
-Anzeigen. Füllt Google eine Fläche nicht, bleibt sie leer. Den eigenen
-Hinweis auf ein Spiel gibt es nur ohne Zustimmung oder ohne Slot-ID.
+Alle drei Flächen der Startseite und die Spielmenüs fragen jetzt Anzeigen
+an. Füllt Google eine Fläche nicht, erscheint dort wieder der eigene Hinweis
+auf ein Spiel. Ohne Zustimmung wird kein Werbe-Skript geladen.
 
 ## Vor dem Veröffentlichen erledigen
 
