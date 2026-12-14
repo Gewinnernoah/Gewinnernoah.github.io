@@ -1,0 +1,160 @@
+/* =========================================================================
+   Arcade-Werbung: lädt Google AdSense nur nach Zustimmung.
+   Ohne Zustimmung oder ohne konfigurierte IDs erscheint ein House-Hinweis.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  var cfg = window.ARCADE_ADS || {};
+  var STORAGE_KEY = "arcade.consent.v1";
+  var slots = Array.prototype.slice.call(document.querySelectorAll("[data-ad-slot]"));
+  var banner = document.querySelector("[data-consent]");
+  var consent = null;
+  var adsRequested = false;
+
+  try {
+    consent = window.localStorage.getItem(STORAGE_KEY);
+  } catch (err) {
+    consent = null;
+  }
+
+  function store(value) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, value);
+    } catch (err) {
+      /* Privater Modus: dann gilt die Wahl nur für diese Seite. */
+    }
+  }
+
+  function hasAdsense() {
+    return (
+      cfg.provider === "adsense" &&
+      typeof cfg.client === "string" &&
+      cfg.client.indexOf("ca-pub-") === 0
+    );
+  }
+
+  function loadAdsense() {
+    if (adsRequested || !hasAdsense()) return;
+    adsRequested = true;
+    var script = document.createElement("script");
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.src =
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+      encodeURIComponent(cfg.client);
+    document.head.appendChild(script);
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function houseAd(index) {
+    var list = Array.isArray(cfg.house) ? cfg.house : [];
+    var promo = list.length ? list[index % list.length] : null;
+    var box = el("div", "house-ad");
+
+    if (!promo) {
+      box.appendChild(el("p", "house-kicker", "ANZEIGENPLATZ"));
+      box.appendChild(
+        el("p", "house-text", "Hier kann später eine Anzeige stehen.")
+      );
+      return box;
+    }
+
+    box.appendChild(el("p", "house-kicker", promo.kicker || "AUS DER ARCADE"));
+    box.appendChild(el("p", "house-title", promo.title || ""));
+    box.appendChild(el("p", "house-text", promo.text || ""));
+
+    if (promo.href) {
+      var link = el("a", "house-cta", (promo.cta || "Ansehen") + " →");
+      link.href = promo.href;
+      link.rel = "noopener";
+      box.appendChild(link);
+    }
+
+    return box;
+  }
+
+  function render(slot, index) {
+    var name = slot.getAttribute("data-ad-slot");
+    var adSlot = cfg.slots && cfg.slots[name];
+
+    if (consent === "ads" && hasAdsense() && adSlot) {
+      var ins = document.createElement("ins");
+      ins.className = "adsbygoogle";
+      ins.style.display = "block";
+      ins.setAttribute("data-ad-client", cfg.client);
+      ins.setAttribute("data-ad-slot", adSlot);
+      ins.setAttribute("data-ad-format", "auto");
+      ins.setAttribute("data-full-width-responsive", "true");
+      slot.replaceChildren(ins);
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (err) {
+        /* AdSense blockiert: dann bleibt die Fläche leer. */
+      }
+      loadAdsense();
+      return;
+    }
+
+    slot.replaceChildren(houseAd(index));
+  }
+
+  function renderAll() {
+    slots.forEach(function (slot, index) {
+      render(slot, index);
+    });
+  }
+
+  function syncBanner() {
+    if (!banner) return;
+    var needsChoice = cfg.consentRequired !== false && consent !== "ads" && consent !== "none";
+    banner.hidden = !needsChoice;
+  }
+
+  function choose(value) {
+    consent = value;
+    store(value);
+    syncBanner();
+    renderAll();
+  }
+
+  function init() {
+    if (slots.length && consent === "ads") loadAdsense();
+    syncBanner();
+    renderAll();
+
+    if (banner) {
+      banner.addEventListener("click", function (event) {
+        var choice = event.target.closest("[data-consent-choice]");
+        if (choice) choose(choice.getAttribute("data-consent-choice"));
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      var opener = event.target.closest("[data-consent-open]");
+      if (!opener) return;
+      event.preventDefault();
+      consent = null;
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        /* ignore */
+      }
+      syncBanner();
+      renderAll();
+      if (banner) banner.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

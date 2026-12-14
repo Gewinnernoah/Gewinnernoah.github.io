@@ -1,0 +1,55 @@
+/* =========================================================================
+   Werbe-Konfiguration — hier eintragen, sonst passiert nichts weiter.
+   =========================================================================
+   So schaltest du echte Anzeigen (Google AdSense):
+   1. Konto auf https://www.google.com/adsense/start/ anlegen und die Seite
+      https://gewinnernoah.github.io/ zur Prüfung hinzufügen.
+   2. Nach der Freischaltung: client = "ca-pub-XXXXXXXXXXXXXXXX" eintragen.
+   3. Für jede Fläche die Slot-ID (10 Ziffern) eintragen: top, inline, bottom.
+   4. ads.txt an der Domain-Wurzel ergänzen (siehe ads.txt.example).
+   Solange client oder Slot leer sind, zeigt die Seite einen eigenen
+   "House"-Hinweis statt einer Anzeige. Es wird dann nichts nachgeladen.
+   ========================================================================= */
+
+window.ARCADE_ADS = {
+  // "adsense" aktiviert Google AdSense. "none" = nur House-Hinweise.
+  provider: "adsense",
+
+  // Deine Publisher-ID, z. B. "ca-pub-1234567890123456".
+  client: "",
+
+  // Slot-IDs aus AdSense (Anzeigenblöcke), pro Fläche eine.
+  slots: {
+    top: "",
+    inline: "",
+    bottom: "",
+  },
+
+  // Einwilligung: ohne Zustimmung wird kein AdSense-Skript geladen.
+  consentRequired: true,
+
+  // Ersatz-Inhalte, solange keine Anzeige läuft. Werden reihum gezeigt.
+  house: [
+    {
+      kicker: "NEU IN DER ARCADE",
+      title: "Boo & Breakfast",
+      text: "Ein Spukhotel bauen, Geister beherbergen und den Grand Revenant verwöhnen.",
+      href: "https://gewinnernoah.github.io/boo-and-breakfast/",
+      cta: "Anspielen",
+    },
+    {
+      kicker: "KLEINES SPIEL, GROSSE NACHT",
+      title: "Neon Nook",
+      text: "Sieben Nächte, ein Dach, ein Nachtmarkt. Hältst du das Licht an?",
+      href: "https://gewinnernoah.github.io/neon-nook/",
+      cta: "Jetzt spielen",
+    },
+    {
+      kicker: "FÜR KURZE PAUSEN",
+      title: "HiveBreaker",
+      text: "Auto-Feuer, Dash, Upgrades. Wie lange hältst du den Schwarm auf?",
+      href: "https://gewinnernoah.github.io/hivebreaker/",
+      cta: "Losspielen",
+    },
+  ],
+};
