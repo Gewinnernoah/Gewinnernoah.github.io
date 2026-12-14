@@ -359,7 +359,10 @@
       var ok = window.confirm(
         "Vorhandene Spielstände in diesem Browser ersetzen? Der alte Stand geht verloren."
       );
-      if (!ok) return;
+      if (!ok) {
+        setStatus(importStatus, "Import abgebrochen. Dein Spielstand bleibt.", "ok");
+        return;
+      }
     }
 
     var names = [];
