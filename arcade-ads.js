@@ -361,7 +361,7 @@
     host.appendChild(el("span", "arcade-ad-tag", text.adLabel));
 
     var body = el("div", "arcade-ad-body");
-    var ins = core.createAd(cfg, unit, format, "100%");
+    var ins = core.createAd(cfg, unit, format);
     body.appendChild(ins);
     host.appendChild(body);
 
@@ -444,13 +444,12 @@
   /* ------------------------------ choices ---------------------------- */
 
   function choose(value) {
-    var wasAds = consent === CONSENT_ADS;
+    var reload = core.setConsent(consent, value);
     consent = value;
-    core.storeConsent(value);
 
     // AdSense lässt sich nicht im laufenden Dokument entladen. Ein Neuladen
     // stoppt das Skript und seine Anfragen wirklich.
-    if (wasAds && value !== CONSENT_ADS) {
+    if (reload) {
       window.location.reload();
       return;
     }

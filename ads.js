@@ -128,12 +128,11 @@
   }
 
   function choose(value) {
-    var wasAds = consent === "ads";
+    var reload = core.setConsent(consent, value);
     consent = value;
-    core.storeConsent(value);
     // AdSense cannot be unloaded in place. Reload so a withdrawn consent
     // really stops the ad script and its requests.
-    if (wasAds && value !== "ads") {
+    if (reload) {
       window.location.reload();
       return;
     }

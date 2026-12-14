@@ -26,6 +26,13 @@ window.ArcadeAdsCore = (function () {
     }
   }
 
+  // Speichert die Wahl. Ein Reload ist nötig, wenn Anzeigen vorher liefen:
+  // AdSense lässt sich im laufenden Dokument nicht wieder entladen.
+  function setConsent(current, next) {
+    storeConsent(next);
+    return current === "ads" && next !== "ads";
+  }
+
   function clearConsent() {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -62,11 +69,10 @@ window.ArcadeAdsCore = (function () {
 
   /* ------------------------------- slots ----------------------------- */
 
-  function createAd(cfg, unit, format, width) {
+  function createAd(cfg, unit, format) {
     var ins = document.createElement("ins");
     ins.className = "adsbygoogle";
     ins.style.display = "block";
-    if (width) ins.style.width = width;
     ins.setAttribute("data-ad-client", cfg.client);
     ins.setAttribute("data-ad-slot", unit);
     ins.setAttribute("data-ad-format", format);
@@ -112,7 +118,7 @@ window.ArcadeAdsCore = (function () {
 
   return {
     readConsent: readConsent,
-    storeConsent: storeConsent,
+    setConsent: setConsent,
     clearConsent: clearConsent,
     hasAdsense: hasAdsense,
     formatOf: formatOf,
