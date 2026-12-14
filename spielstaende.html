@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07060e" />
+  <title>Spielstände — Gewinnernoah Arcade</title>
+  <meta name="description" content="Spielstände als Code sichern und auf ein anderes Gerät mitnehmen. Ohne Konto, ohne Server." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2307060e'/%3E%3Crect x='8' y='20' width='48' height='26' rx='13' fill='none' stroke='%23ffcf82' stroke-width='3'/%3E%3Cpath d='M22 29v8M18 33h8' stroke='%235ff2d0' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='30' r='2.6' fill='%23ff5fa8'/%3E%3Ccircle cx='47' cy='35' r='2.6' fill='%23b78cff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="./" aria-label="Gewinnernoah Arcade — Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="2.5" y="7" width="19" height="10" rx="5" />
+            <path d="M7.5 10.5v3M6 12h3" />
+            <circle cx="16" cy="11" r=".9" fill="currentColor" stroke="none" />
+            <circle cx="18.5" cy="13.5" r=".9" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text"><b>GEWINNERNOAH</b><span>ARCADE</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptmenü">
+        <a href="index.html#spiele">Spiele</a>
+        <a class="nav-out" href="https://github.com/Gewinnernoah" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt" class="wrap subpage">
+    <div class="subpage-head">
+      <p class="eyebrow">DEIN FORTSCHRITT</p>
+      <h1>Spielstände</h1>
+      <p>
+        Dein Fortschritt liegt in diesem Browser. Mit einem Code nimmst du ihn auf ein anderes
+        Gerät mit. Das geht ohne Konto und ohne Server.
+      </p>
+    </div>
+
+    <ol class="saves-steps">
+      <li><b>01</b>Spiel wählen und einen Code erzeugen.</li>
+      <li><b>02</b>Code kopieren oder als Datei speichern.</li>
+      <li><b>03</b>Auf dem neuen Gerät einfügen und importieren.</li>
+    </ol>
+
+    <section class="saves-panel" aria-labelledby="saves-games">
+      <h2 id="saves-games">In diesem Browser gespeichert</h2>
+      <ul id="saves-list" class="saves-list" aria-live="polite"></ul>
+      <div class="saves-all">
+        <button id="export-all" class="btn btn-primary" type="button">Alle Spielstände als Code</button>
+        <span id="saves-hint" class="saves-hint">Der Code bleibt auf deinem Gerät.</span>
+      </div>
+    </section>
+
+    <section class="saves-panel" aria-labelledby="saves-export">
+      <h2 id="saves-export">Code zum Mitnehmen</h2>
+      <label class="saves-label" for="saves-code">Dein Code</label>
+      <textarea id="saves-code" class="saves-code" rows="4" readonly spellcheck="false" placeholder="Wähle oben ein Spiel oder alle Spielstände."></textarea>
+      <div class="saves-actions">
+        <button id="copy-code" class="btn btn-primary" type="button" disabled>Code kopieren</button>
+        <button id="download-code" class="btn btn-quiet" type="button" disabled>Als Datei speichern</button>
+        <span id="copy-status" class="saves-hint" role="status"></span>
+      </div>
+    </section>
+
+    <section class="saves-panel" aria-labelledby="saves-import">
+      <h2 id="saves-import">Auf einem neuen Gerät einfügen</h2>
+      <p class="saves-warn">
+        Achtung: Importieren ersetzt den vorhandenen Spielstand der betroffenen Spiele in diesem Browser.
+      </p>
+      <label class="saves-label" for="import-code">Code</label>
+      <textarea id="import-code" class="saves-code" rows="4" spellcheck="false" placeholder="Hier den Code einfügen oder eine Datei wählen."></textarea>
+      <div class="saves-actions">
+        <button id="import-code-btn" class="btn btn-primary" type="button">Importieren</button>
+        <button id="file-btn" class="btn btn-quiet" type="button">Datei wählen</button>
+        <input id="import-file" type="file" accept=".txt,.json,text/plain,application/json" hidden />
+        <span id="import-status" class="saves-hint" role="status"></span>
+      </div>
+    </section>
+
+    <div class="legal">
+      <h2>Was der Code enthält</h2>
+      <p>
+        Der Code enthält nur deine Spielstände: Bestwerte, freigeschaltete Sachen und Einstellungen.
+        Er enthält keinen Namen, keine E-Mail-Adresse und keine Gerätekennung. Er wird nicht an
+        einen Server geschickt und bleibt in deinem Browser.
+      </p>
+      <p>
+        Wenn du die Websitedaten im Browser löschst, ist der Spielstand weg. Sichere vorher einen Code.
+        In den Spielen findest du diese Seite über den Link <b>Saves</b> im Hauptmenü.
+      </p>
+      <a class="back-link" href="./">← Zurück zur Arcade</a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-bottom">
+      <span>© <span id="year">2026</span> Noah Steingen</span>
+      <span><a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a> · <a href="./" style="color:inherit">Startseite</a></span>
+    </div>
+  </footer>
+
+  <script src="spielstaende.js" defer></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -12,6 +12,9 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | `ads.config.js` | Werbe-Konfiguration (Publisher-ID, Slots, Ersatz-Inhalte) |
 | `ads.js` | Startseite: lädt AdSense erst nach Zustimmung, sonst eigener Hinweis |
 | `arcade-ads.js` | Spielseiten: gleiche Einwilligung und Konfiguration wie die Startseite |
+| `spielstaende.html` | Spielstände als Code sichern und auf ein anderes Gerät bringen |
+| `spielstaende.js` | Export und Import der vier Spielstände |
+| `arcade-saves.js` | Kleiner „Saves“-Link in den Spielmenüs |
 | `datenschutz.html` | Datenschutzerklärung |
 | `impressum.html` | Impressum (Felder noch ausfüllen!) |
 | `404.html` | Fehlerseite mit Links zu allen Spielen |
@@ -34,6 +37,22 @@ GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also nur:
 2. Pages auf `main` / `/` einschalten.
 3. In `index.html` eine weitere Spielkarte kopieren und Titel, Text, Bild und
    Link anpassen.
+
+## Spielstände
+
+Alle vier Spiele speichern lokal im Browser. Unter
+**https://gewinnernoah.github.io/spielstaende.html** gibt es dazu einen Code:
+
+- Jedes Spiel einzeln oder alle vier zusammen exportieren.
+- Code kopieren oder als Textdatei speichern.
+- Auf einem anderen Gerät einfügen und importieren. Der Import ersetzt den
+  vorhandenen Stand der betroffenen Spiele.
+
+Der Code ist `ARCADE-SAVE-1.<Prüfsumme>.<Base64>`. Er enthält nur die
+localStorage-Objekte der Spiele, keinen Namen und keine Gerätekennung. Es gibt
+keinen Server und kein Konto. Die Prüfsumme erkennt abgeschnittene oder
+veränderte Codes. Die Spiele verlinken die Seite über `arcade-saves.js` mit
+„Saves“ im Hauptmenü; auf anderen Hosts bleibt der Platz leer.
 
 ## Werbung in den Spielen
 
