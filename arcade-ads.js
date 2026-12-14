@@ -552,7 +552,8 @@
     syncBanner();
     watch();
     fillAll();
-    if (consent === CONSENT_ADS) loadAdsense();
+    // AdSense lädt erst, wenn eine Fläche einen echten Anzeigenblock zeigt
+    // (in renderAd). Ohne Slot-ID bleibt es beim House-Hinweis.
   }
 
   if (document.readyState === "loading") {

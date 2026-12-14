@@ -4,11 +4,11 @@
    So schaltest du echte Anzeigen (Google AdSense):
    1. Konto auf https://www.google.com/adsense/start/ anlegen und die Seite
       https://gewinnernoah.github.io/ zur Prüfung hinzufügen.
-   2. Nach der Freischaltung: client = "ca-pub-XXXXXXXXXXXXXXXX" eintragen.
+   2. Publisher-ID: client = "ca-pub-5232242493695691" ist schon eingetragen.
    3. Für jede Fläche die Slot-ID (10 Ziffern) eintragen: top, inline, bottom.
       Für die Werbefläche in den Spielmenüs: menu. Leer gelassen, nutzen die
       Spiele automatisch den Block "top".
-   4. ads.txt an der Domain-Wurzel ergänzen (siehe ads.txt.example).
+   4. ads.txt an der Domain-Wurzel enthält die Publisher-ID (fertig).
 
    Startseite und Spiele laden diese Datei. Die Spiele liegen auf derselben
    Domain und holen sie über /ads.config.js. Einmal eintragen genügt.

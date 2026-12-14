@@ -96,8 +96,9 @@ Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
 5. Prüfen: Bei „Zustimmen“ lädt `pagead2.googlesyndication.com`, bei
    „Nur nötige“ wird nichts geladen.
 
-Solange `client` leer ist, zeigt jede Fläche einen eigenen Hinweis auf ein Spiel.
-Es wird dann kein Werbe-Skript geladen.
+Die Publisher-ID ist eingetragen. Solange in `slots` keine Slot-ID steht,
+zeigt jede Fläche einen eigenen Hinweis auf ein Spiel. Es wird dann kein
+Werbe-Skript geladen.
 
 ## Vor dem Veröffentlichen erledigen
 
