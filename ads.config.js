@@ -1,18 +1,18 @@
 /* =========================================================================
-   Werbe-Konfiguration — hier eintragen, sonst passiert nichts weiter.
+   Werbe-Konfiguration für Startseite und Spiele.
    =========================================================================
-   So schaltest du echte Anzeigen (Google AdSense):
-   1. Konto auf https://www.google.com/adsense/start/ anlegen und die Seite
-      https://gewinnernoah.github.io/ zur Prüfung hinzufügen.
-   2. Publisher-ID: client = "ca-pub-5232242493695691" ist schon eingetragen.
-   3. Slot-IDs sind eingetragen: Block-1 (1687818198) für top, inline und
-      menu, der autorelaxed-Block (8532282357) für bottom.
-   4. ads.txt an der Domain-Wurzel enthält die Publisher-ID (fertig).
+   Alles ist eingetragen. Nur bei neuen AdSense-Blöcken hier ändern:
+   - client: Publisher-ID (ca-pub-…)
+   - slots: Slot-ID pro Fläche (10 Ziffern). Block-1 (1687818198) läuft auf
+     top, inline und menu; der autorelaxed-Block (8532282357) auf bottom.
+   - formats: "autorelaxed" nur für den Block mit diesem Code.
 
    Startseite und Spiele laden diese Datei. Die Spiele liegen auf derselben
    Domain und holen sie über /ads.config.js. Einmal eintragen genügt.
+   ads.txt an der Domain-Wurzel enthält dieselbe Publisher-ID.
    Ohne Slot-ID zeigt die Seite einen eigenen "House"-Hinweis statt einer
-   Anzeige. Es wird dann nichts nachgeladen.
+   Anzeige. Es wird dann nichts nachgeladen. Weit unten auf der Seite lädt
+   die Anzeige erst, wenn die Fläche beim Scrollen näher kommt.
    ========================================================================= */
 
 window.ARCADE_ADS = {

@@ -12,6 +12,7 @@
   var banner = document.querySelector("[data-consent]");
   var consent = null;
   var adsRequested = false;
+  var watchers = new Map();
 
   try {
     consent = window.localStorage.getItem(STORAGE_KEY);
@@ -89,15 +90,75 @@
     var observer = new MutationObserver(function () {
       var status = ins.getAttribute("data-ad-status");
       if (status === "filled") {
+        slot.setAttribute("data-ad-result", "filled");
         observer.disconnect();
         return;
       }
       if (status !== "unfilled") return;
       observer.disconnect();
       if (!ins.isConnected) return;
+      slot.setAttribute("data-ad-result", "unfilled");
       slot.replaceChildren(houseAd(index));
     });
     observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+  }
+
+  function unwatch(slot) {
+    var observer = watchers.get(slot);
+    if (!observer) return;
+    observer.disconnect();
+    watchers.delete(slot);
+  }
+
+  function nearViewport(slot) {
+    var box = slot.getBoundingClientRect();
+    return box.top < window.innerHeight + 400 && box.bottom > -400;
+  }
+
+  // Eine Anzeige weit unter dem Inhalt lädt Google erst beim Scrollen. Bis
+  // dahin bleibt der eigene Hinweis stehen, statt eines großen weißen Felds.
+  function watchNear(slot, index, adSlot, format) {
+    if (typeof IntersectionObserver !== "function") {
+      renderAd(slot, index, adSlot, format);
+      return;
+    }
+    if (watchers.has(slot)) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        var visible = entries.some(function (entry) {
+          return entry.isIntersecting;
+        });
+        if (!visible) return;
+        unwatch(slot);
+        if (consent !== "ads") return;
+        renderAd(slot, index, adSlot, format);
+      },
+      { rootMargin: "400px 0px" }
+    );
+    watchers.set(slot, observer);
+    observer.observe(slot);
+  }
+
+  function renderAd(slot, index, adSlot, format) {
+    var ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", cfg.client);
+    ins.setAttribute("data-ad-slot", adSlot);
+    ins.setAttribute("data-ad-format", format);
+    // Nur der Standardblock regelt die Breite selbst.
+    if (format !== "autorelaxed") {
+      ins.setAttribute("data-full-width-responsive", "true");
+    }
+    slot.setAttribute("data-ad-result", "pending");
+    slot.replaceChildren(ins);
+    backfill(slot, ins, index);
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (err) {
+      /* AdSense blockiert: dann bleibt die Fläche leer. */
+    }
+    loadAdsense();
   }
 
   function render(slot, index) {
@@ -106,27 +167,17 @@
     var format = (cfg.formats && cfg.formats[name]) || "auto";
 
     if (consent === "ads" && hasAdsense() && adSlot) {
-      var ins = document.createElement("ins");
-      ins.className = "adsbygoogle";
-      ins.style.display = "block";
-      ins.setAttribute("data-ad-client", cfg.client);
-      ins.setAttribute("data-ad-slot", adSlot);
-      ins.setAttribute("data-ad-format", format);
-      // Nur der Standardblock regelt die Breite selbst.
-      if (format !== "autorelaxed") {
-        ins.setAttribute("data-full-width-responsive", "true");
+      if (nearViewport(slot)) {
+        renderAd(slot, index, adSlot, format);
+      } else {
+        slot.replaceChildren(houseAd(index));
+        watchNear(slot, index, adSlot, format);
       }
-      slot.replaceChildren(ins);
-      backfill(slot, ins, index);
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (err) {
-        /* AdSense blockiert: dann bleibt die Fläche leer. */
-      }
-      loadAdsense();
       return;
     }
 
+    unwatch(slot);
+    slot.removeAttribute("data-ad-result");
     slot.replaceChildren(houseAd(index));
   }
 

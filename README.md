@@ -78,10 +78,10 @@ Spielmenüs gilt der Slot `menu`; wenn er leer bleibt, wird `top` benutzt.
 Ohne Zustimmung erscheint statt einer Anzeige ein Hinweis auf ein anderes
 Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
 
-## Werbung einschalten
+## Werbung
 
-1. Konto bei [Google AdSense](https://www.google.com/adsense/start/) anlegen.
-   Als Website `gewinnernoah.github.io` eintragen.
+1. Das AdSense-Konto ist eingerichtet. Als Website ist
+   `gewinnernoah.github.io` hinterlegt.
 2. In `ads.config.js` sind Publisher-ID und Slots eingetragen:
    - `top` und `inline` nutzen Block-1 (`1687818198`), ebenso `menu` in den
      Spielmenüs.
@@ -99,7 +99,9 @@ Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
 
 Alle drei Flächen der Startseite und die Spielmenüs fragen jetzt Anzeigen
 an. Füllt Google eine Fläche nicht, erscheint dort wieder der eigene Hinweis
-auf ein Spiel. Ohne Zustimmung wird kein Werbe-Skript geladen.
+auf ein Spiel. Ohne Zustimmung wird kein Werbe-Skript geladen. Flächen weit
+unten auf der Seite laden erst beim Scrollen; bis dahin steht dort der
+eigene Hinweis.
 
 ## Vor dem Veröffentlichen erledigen
 
