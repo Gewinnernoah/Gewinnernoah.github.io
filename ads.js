@@ -1,59 +1,20 @@
 /* =========================================================================
    Arcade-Werbung: lädt Google AdSense nur nach Zustimmung.
    Ohne Zustimmung oder ohne konfigurierte IDs erscheint ein House-Hinweis.
+   Gemeinsame Helfer: /ads-core.js
    ========================================================================= */
 (function () {
   "use strict";
 
   var cfg = window.ARCADE_ADS || {};
-  // Same key and choices as /arcade-ads.js on the game pages.
-  var STORAGE_KEY = "arcade.consent.v1";
+  var core = window.ArcadeAdsCore;
+  if (!core) return;
+
+  var el = core.el;
   var slots = Array.prototype.slice.call(document.querySelectorAll("[data-ad-slot]"));
   var banner = document.querySelector("[data-consent]");
-  var consent = null;
-  var adsRequested = false;
+  var consent = core.readConsent();
   var watchers = new Map();
-
-  try {
-    consent = window.localStorage.getItem(STORAGE_KEY);
-  } catch (err) {
-    consent = null;
-  }
-
-  function store(value) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, value);
-    } catch (err) {
-      /* Privater Modus: dann gilt die Wahl nur für diese Seite. */
-    }
-  }
-
-  function hasAdsense() {
-    return (
-      cfg.provider === "adsense" &&
-      typeof cfg.client === "string" &&
-      cfg.client.indexOf("ca-pub-") === 0
-    );
-  }
-
-  function loadAdsense() {
-    if (adsRequested || !hasAdsense()) return;
-    adsRequested = true;
-    var script = document.createElement("script");
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.src =
-      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
-      encodeURIComponent(cfg.client);
-    document.head.appendChild(script);
-  }
-
-  function el(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text) node.textContent = text;
-    return node;
-  }
 
   function houseAd(index) {
     var list = Array.isArray(cfg.house) ? cfg.house : [];
@@ -82,25 +43,12 @@
     return box;
   }
 
-  // Google setzt data-ad-status, sobald klar ist, ob eine Anzeige kommt.
-  // Ohne Anzeige bleibt sonst ein leeres weißes Feld stehen. Dann zeigt die
-  // Fläche wieder den eigenen Hinweis.
   function backfill(slot, ins, index) {
-    if (!window.MutationObserver) return;
-    var observer = new MutationObserver(function () {
-      var status = ins.getAttribute("data-ad-status");
-      if (status === "filled") {
-        slot.setAttribute("data-ad-result", "filled");
-        observer.disconnect();
-        return;
-      }
-      if (status !== "unfilled") return;
-      observer.disconnect();
-      if (!ins.isConnected) return;
-      slot.setAttribute("data-ad-result", "unfilled");
+    core.onStatus(ins, function (status) {
+      slot.setAttribute("data-ad-result", status);
+      if (status !== "unfilled" || !ins.isConnected) return;
       slot.replaceChildren(houseAd(index));
     });
-    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
   }
 
   function unwatch(slot) {
@@ -140,33 +88,19 @@
   }
 
   function renderAd(slot, index, adSlot, format) {
-    var ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "block";
-    ins.setAttribute("data-ad-client", cfg.client);
-    ins.setAttribute("data-ad-slot", adSlot);
-    ins.setAttribute("data-ad-format", format);
-    // Nur der Standardblock regelt die Breite selbst.
-    if (format !== "autorelaxed") {
-      ins.setAttribute("data-full-width-responsive", "true");
-    }
+    var ins = core.createAd(cfg, adSlot, format);
     slot.setAttribute("data-ad-result", "pending");
     slot.replaceChildren(ins);
     backfill(slot, ins, index);
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (err) {
-      /* AdSense blockiert: dann bleibt die Fläche leer. */
-    }
-    loadAdsense();
+    core.request(cfg);
   }
 
   function render(slot, index) {
     var name = slot.getAttribute("data-ad-slot");
     var adSlot = cfg.slots && cfg.slots[name];
-    var format = (cfg.formats && cfg.formats[name]) || "auto";
+    var format = core.formatOf(cfg, name);
 
-    if (consent === "ads" && hasAdsense() && adSlot) {
+    if (consent === "ads" && core.hasAdsense(cfg) && adSlot) {
       if (nearViewport(slot)) {
         renderAd(slot, index, adSlot, format);
       } else {
@@ -196,7 +130,7 @@
   function choose(value) {
     var wasAds = consent === "ads";
     consent = value;
-    store(value);
+    core.storeConsent(value);
     // AdSense cannot be unloaded in place. Reload so a withdrawn consent
     // really stops the ad script and its requests.
     if (wasAds && value !== "ads") {
@@ -224,11 +158,7 @@
       var opener = event.target.closest("[data-consent-open]");
       if (!opener) return;
       event.preventDefault();
-      try {
-        window.localStorage.removeItem(STORAGE_KEY);
-      } catch (err) {
-        /* ignore */
-      }
+      core.clearConsent();
       // Start clean without the ad script, then show the banner again.
       window.location.reload();
     });

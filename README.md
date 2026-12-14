@@ -10,6 +10,7 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | `index.html` | Startseite mit allen Spielen |
 | `styles.css` | Das ganze Design, keine externen Schriften |
 | `ads.config.js` | Werbe-Konfiguration (Publisher-ID, Slots, Ersatz-Inhalte) |
+| `ads-core.js` | Gemeinsame Helfer für Einwilligung und Anzeigen |
 | `ads.txt` | Freigabe der Publisher-ID für Google AdSense |
 | `ads.js` | Startseite: lädt AdSense erst nach Zustimmung, sonst eigener Hinweis |
 | `arcade-ads.js` | Spielseiten: gleiche Einwilligung und Konfiguration wie die Startseite |
@@ -68,10 +69,11 @@ Im Spiel steht dafür nur das hier:
 ```html
 <div class="game-ad" data-arcade-ad="menu"></div>
 <script src="/ads.config.js" defer></script>
+<script src="/ads-core.js" defer></script>
 <script src="/arcade-ads.js" defer></script>
 ```
 
-Die Spielseiten laden die beiden Dateien über den Domain-Wurzelpfad aus
+Die Spielseiten laden die drei Dateien über den Domain-Wurzelpfad aus
 diesem Repository. Darum einmal hier eintragen, nicht viermal. Für die
 Spielmenüs gilt der Slot `menu`; wenn er leer bleibt, wird `top` benutzt.
 

@@ -10,6 +10,7 @@
    Einbau in ein Spiel:
      <div class="game-ad" data-arcade-ad="menu"></div>
      <script src="/ads.config.js" defer></script>
+     <script src="/ads-core.js" defer></script>
      <script src="/arcade-ads.js" defer></script>
    ========================================================================= */
 (function () {
@@ -19,9 +20,10 @@
   window.__ARCADE_ADS_READY__ = true;
 
   var cfg = window.ARCADE_ADS;
-  if (!cfg) return;
+  var core = window.ArcadeAdsCore;
+  if (!cfg || !core) return;
 
-  var STORAGE_KEY = "arcade.consent.v1";
+  var el = core.el;
   var CONSENT_ADS = "ads";
   var CONSENT_NONE = "none";
 
@@ -86,8 +88,7 @@
 
   var hosts = [];
   var banner = null;
-  var consent = readConsent();
-  var adsRequested = false;
+  var consent = core.readConsent();
   var observer = null;
   var retryTimer = 0;
   var resizeBound = false;
@@ -173,41 +174,7 @@
     "@media (prefers-reduced-motion:reduce){.arcade-btn{transition:none}}",
   ].join("");
 
-  /* ----------------------------- storage ----------------------------- */
-
-  function readConsent() {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY);
-    } catch (err) {
-      return null;
-    }
-  }
-
-  function storeConsent(value) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, value);
-    } catch (err) {
-      /* Privater Modus: dann gilt die Wahl nur für diese Seite. */
-    }
-  }
-
-  function clearConsent() {
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch (err) {
-      /* ignore */
-    }
-  }
-
   /* ------------------------------ config ----------------------------- */
-
-  function hasAdsense() {
-    return (
-      cfg.provider === "adsense" &&
-      typeof cfg.client === "string" &&
-      cfg.client.indexOf("ca-pub-") === 0
-    );
-  }
 
   function adUnit(name) {
     var slots = cfg.slots || {};
@@ -218,18 +185,6 @@
     return typeof unit === "string" ? unit : "";
   }
 
-  function loadAdsense() {
-    if (adsRequested || !hasAdsense()) return;
-    adsRequested = true;
-    var script = document.createElement("script");
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.src =
-      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
-      encodeURIComponent(cfg.client);
-    document.head.appendChild(script);
-  }
-
   /* ------------------------------ helpers ---------------------------- */
 
   function injectStyles() {
@@ -238,13 +193,6 @@
     style.id = "arcade-ads-style";
     style.textContent = STYLE;
     document.head.appendChild(style);
-  }
-
-  function el(tag, className, label) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (label) node.textContent = label;
-    return node;
   }
 
   function settingsButton() {
@@ -277,7 +225,6 @@
     var list = PROMOS.filter(function (promo) {
       return path.indexOf(promo.path) !== 0;
     });
-    if (!list.length) return null;
     // Feste Auswahl pro Seite: kein Wechsel bei jedem Neuzeichnen.
     var seed = 0;
     for (var i = 0; i < path.length; i += 1) seed = (seed + path.charCodeAt(i)) % 997;
@@ -398,28 +345,14 @@
     host.appendChild(metaRow());
   }
 
-  // Google setzt data-ad-status, sobald klar ist, ob eine Anzeige kommt.
-  // Ohne Anzeige bleibt sonst ein leeres weißes Feld stehen. Dann zeigt die
-  // Fläche wieder den eigenen Hinweis.
   function backfillAd(host, ins) {
-    if (!window.MutationObserver) return;
-    function apply() {
-      var status = ins.getAttribute("data-ad-status");
-      if (status === "filled") {
-        observer.disconnect();
-        return;
-      }
-      if (status !== "unfilled") return;
-      observer.disconnect();
-      if (!ins.isConnected) return;
+    core.onStatus(ins, function (status) {
+      if (status !== "unfilled" || !ins.isConnected) return;
       host.classList.remove("is-live");
       host.classList.add("is-house");
       host.replaceChildren();
       renderPromo(host, promoForPage());
-    }
-    var observer = new MutationObserver(apply);
-    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
-    apply();
+    });
   }
 
   function renderAd(host, unit, format) {
@@ -428,29 +361,14 @@
     host.appendChild(el("span", "arcade-ad-tag", text.adLabel));
 
     var body = el("div", "arcade-ad-body");
-    var ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "block";
-    ins.style.width = "100%";
-    ins.setAttribute("data-ad-client", cfg.client);
-    ins.setAttribute("data-ad-slot", unit);
-    ins.setAttribute("data-ad-format", format);
-    // Nur der Standardblock regelt die Breite selbst.
-    if (format !== "autorelaxed") {
-      ins.setAttribute("data-full-width-responsive", "true");
-    }
+    var ins = core.createAd(cfg, unit, format, "100%");
     body.appendChild(ins);
     host.appendChild(body);
 
     host.appendChild(metaRow());
 
     backfillAd(host, ins);
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (err) {
-      /* AdSense blockiert: die Fläche bleibt dann leer. */
-    }
-    loadAdsense();
+    core.request(cfg);
   }
 
   function fill(host) {
@@ -458,8 +376,8 @@
 
     var name = host.getAttribute("data-arcade-ad") || "menu";
     var unit = adUnit(name);
-    var format = (cfg.formats && cfg.formats[name]) || "auto";
-    var useAd = consent === CONSENT_ADS && hasAdsense() && unit;
+    var format = core.formatOf(cfg, name);
+    var useAd = consent === CONSENT_ADS && core.hasAdsense(cfg) && unit;
 
     // AdSense braucht eine sichtbare Fläche. Das Menü ist beim Start noch
     // ausgeblendet, deshalb wird später erneut gefüllt.
@@ -528,7 +446,7 @@
   function choose(value) {
     var wasAds = consent === CONSENT_ADS;
     consent = value;
-    storeConsent(value);
+    core.storeConsent(value);
 
     // AdSense lässt sich nicht im laufenden Dokument entladen. Ein Neuladen
     // stoppt das Skript und seine Anfragen wirklich.
@@ -542,7 +460,7 @@
   }
 
   function openSettings() {
-    clearConsent();
+    core.clearConsent();
     // Neu laden, damit die Seite ohne Werbe-Skript startet.
     window.location.reload();
   }
