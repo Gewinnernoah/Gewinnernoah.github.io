@@ -398,7 +398,31 @@
     host.appendChild(metaRow());
   }
 
-  function renderAd(host, unit) {
+  // Google setzt data-ad-status, sobald klar ist, ob eine Anzeige kommt.
+  // Ohne Anzeige bleibt sonst ein leeres weißes Feld stehen. Dann zeigt die
+  // Fläche wieder den eigenen Hinweis.
+  function backfillAd(host, ins) {
+    if (!window.MutationObserver) return;
+    function apply() {
+      var status = ins.getAttribute("data-ad-status");
+      if (status === "filled") {
+        observer.disconnect();
+        return;
+      }
+      if (status !== "unfilled") return;
+      observer.disconnect();
+      if (!ins.isConnected) return;
+      host.classList.remove("is-live");
+      host.classList.add("is-house");
+      host.replaceChildren();
+      renderPromo(host, promoForPage());
+    }
+    var observer = new MutationObserver(apply);
+    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+    apply();
+  }
+
+  function renderAd(host, unit, format) {
     host.classList.remove("is-house");
     host.classList.add("is-live");
     host.appendChild(el("span", "arcade-ad-tag", text.adLabel));
@@ -410,13 +434,17 @@
     ins.style.width = "100%";
     ins.setAttribute("data-ad-client", cfg.client);
     ins.setAttribute("data-ad-slot", unit);
-    ins.setAttribute("data-ad-format", "auto");
-    ins.setAttribute("data-full-width-responsive", "true");
+    ins.setAttribute("data-ad-format", format);
+    // Nur der Standardblock regelt die Breite selbst.
+    if (format !== "autorelaxed") {
+      ins.setAttribute("data-full-width-responsive", "true");
+    }
     body.appendChild(ins);
     host.appendChild(body);
 
     host.appendChild(metaRow());
 
+    backfillAd(host, ins);
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch (err) {
@@ -430,6 +458,7 @@
 
     var name = host.getAttribute("data-arcade-ad") || "menu";
     var unit = adUnit(name);
+    var format = (cfg.formats && cfg.formats[name]) || "auto";
     var useAd = consent === CONSENT_ADS && hasAdsense() && unit;
 
     // AdSense braucht eine sichtbare Fläche. Das Menü ist beim Start noch
@@ -437,7 +466,7 @@
     if (useAd && !isVisible(host)) return;
 
     host.replaceChildren();
-    if (useAd) renderAd(host, unit);
+    if (useAd) renderAd(host, unit, format);
     else renderPromo(host, promoForPage());
 
     host.setAttribute("data-arcade-filled", "1");

@@ -82,10 +82,11 @@ Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
 
 1. Konto bei [Google AdSense](https://www.google.com/adsense/start/) anlegen.
    Als Website `gewinnernoah.github.io` eintragen.
-2. Nach der Freischaltung in `ads.config.js`:
-   - `client` auf die eigene Publisher-ID setzen (`ca-pub-…`),
-   - in `slots` die IDs der Anzeigenblöcke eintragen (`top`, `inline`, `bottom`,
-     optional `menu` für die Spielmenüs).
+2. In `ads.config.js` sind Publisher-ID und Slots eingetragen:
+   - `top` und `inline` nutzen Block-1 (`1687818198`), ebenso `menu` in den
+     Spielmenüs.
+   - `bottom` nutzt den autorelaxed-Block (`8532282357`). Dafür steht in
+     `formats` der Wert `autorelaxed`; alle anderen Flächen nutzen `auto`.
 3. Die Datei `ads.txt` liegt bereits mit der Publisher-ID im
    Wurzelverzeichnis der Domain. Bei einer neuen ID nur diese Zeile anpassen.
 4. Für Besucher aus der EU, dem UK und der Schweiz: in AdSense unter
@@ -96,14 +97,14 @@ Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
 5. Prüfen: Bei „Zustimmen“ lädt `pagead2.googlesyndication.com`, bei
    „Nur nötige“ wird nichts geladen.
 
-Die Publisher-ID ist eingetragen. Solange in `slots` keine Slot-ID steht,
-zeigt jede Fläche einen eigenen Hinweis auf ein Spiel. Es wird dann kein
-Werbe-Skript geladen.
+Alle drei Flächen der Startseite und die Spielmenüs zeigen jetzt echte
+Anzeigen. Füllt Google eine Fläche nicht, bleibt sie leer. Den eigenen
+Hinweis auf ein Spiel gibt es nur ohne Zustimmung oder ohne Slot-ID.
 
 ## Vor dem Veröffentlichen erledigen
 
 - [ ] `impressum.html`: Anschrift und E-Mail einsetzen.
-- [ ] AdSense-Konto anlegen und IDs eintragen.
+- [x] AdSense-Konto anlegen und IDs eintragen.
 - [ ] Zertifizierte CMP in AdSense aktivieren (EU/UK/CH).
 - [x] `ads.txt` aus der Vorlage erzeugen.
 - [ ] Prüfen, ob die Spiele unter ihrem Unterpfad laden (relative Pfade!).

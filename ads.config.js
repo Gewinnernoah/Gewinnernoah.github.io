@@ -5,15 +5,14 @@
    1. Konto auf https://www.google.com/adsense/start/ anlegen und die Seite
       https://gewinnernoah.github.io/ zur Prüfung hinzufügen.
    2. Publisher-ID: client = "ca-pub-5232242493695691" ist schon eingetragen.
-   3. Für jede Fläche die Slot-ID (10 Ziffern) eintragen: top, inline, bottom.
-      Für die Werbefläche in den Spielmenüs: menu. Leer gelassen, nutzen die
-      Spiele automatisch den Block "top".
+   3. Slot-IDs sind eingetragen: Block-1 (1687818198) für top, inline und
+      menu, der autorelaxed-Block (8532282357) für bottom.
    4. ads.txt an der Domain-Wurzel enthält die Publisher-ID (fertig).
 
    Startseite und Spiele laden diese Datei. Die Spiele liegen auf derselben
    Domain und holen sie über /ads.config.js. Einmal eintragen genügt.
-   Solange client oder Slot leer sind, zeigt die Seite einen eigenen
-   "House"-Hinweis statt einer Anzeige. Es wird dann nichts nachgeladen.
+   Ohne Slot-ID zeigt die Seite einen eigenen "House"-Hinweis statt einer
+   Anzeige. Es wird dann nichts nachgeladen.
    ========================================================================= */
 
 window.ARCADE_ADS = {
@@ -24,12 +23,19 @@ window.ARCADE_ADS = {
   client: "ca-pub-5232242493695691",
 
   // Slot-IDs aus AdSense (Anzeigenblöcke), pro Fläche eine.
+  // Block-1 läuft oben, in der Mitte und in den Spielmenüs.
+  // Der autorelaxed-Block läuft unten auf der Startseite.
   slots: {
-    top: "",
-    inline: "",
-    bottom: "",
+    top: "1687818198",
+    inline: "1687818198",
+    bottom: "8532282357",
     // Werbefläche in den vier Spielmenüs (Startseite der Spiele).
-    menu: "",
+    menu: "1687818198",
+  },
+
+  // Anzeigenformat pro Fläche. Fehlt ein Eintrag, gilt "auto".
+  formats: {
+    bottom: "autorelaxed",
   },
 
   // Einwilligung: ohne Zustimmung wird kein AdSense-Skript geladen.

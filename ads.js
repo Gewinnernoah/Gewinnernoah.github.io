@@ -81,9 +81,29 @@
     return box;
   }
 
+  // Google setzt data-ad-status, sobald klar ist, ob eine Anzeige kommt.
+  // Ohne Anzeige bleibt sonst ein leeres weißes Feld stehen. Dann zeigt die
+  // Fläche wieder den eigenen Hinweis.
+  function backfill(slot, ins, index) {
+    if (!window.MutationObserver) return;
+    var observer = new MutationObserver(function () {
+      var status = ins.getAttribute("data-ad-status");
+      if (status === "filled") {
+        observer.disconnect();
+        return;
+      }
+      if (status !== "unfilled") return;
+      observer.disconnect();
+      if (!ins.isConnected) return;
+      slot.replaceChildren(houseAd(index));
+    });
+    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+  }
+
   function render(slot, index) {
     var name = slot.getAttribute("data-ad-slot");
     var adSlot = cfg.slots && cfg.slots[name];
+    var format = (cfg.formats && cfg.formats[name]) || "auto";
 
     if (consent === "ads" && hasAdsense() && adSlot) {
       var ins = document.createElement("ins");
@@ -91,9 +111,13 @@
       ins.style.display = "block";
       ins.setAttribute("data-ad-client", cfg.client);
       ins.setAttribute("data-ad-slot", adSlot);
-      ins.setAttribute("data-ad-format", "auto");
-      ins.setAttribute("data-full-width-responsive", "true");
+      ins.setAttribute("data-ad-format", format);
+      // Nur der Standardblock regelt die Breite selbst.
+      if (format !== "autorelaxed") {
+        ins.setAttribute("data-full-width-responsive", "true");
+      }
       slot.replaceChildren(ins);
+      backfill(slot, ins, index);
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch (err) {
