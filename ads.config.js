@@ -6,7 +6,12 @@
       https://gewinnernoah.github.io/ zur Prüfung hinzufügen.
    2. Nach der Freischaltung: client = "ca-pub-XXXXXXXXXXXXXXXX" eintragen.
    3. Für jede Fläche die Slot-ID (10 Ziffern) eintragen: top, inline, bottom.
+      Für die Werbefläche in den Spielmenüs: menu. Leer gelassen, nutzen die
+      Spiele automatisch den Block "top".
    4. ads.txt an der Domain-Wurzel ergänzen (siehe ads.txt.example).
+
+   Startseite und Spiele laden diese Datei. Die Spiele liegen auf derselben
+   Domain und holen sie über /ads.config.js. Einmal eintragen genügt.
    Solange client oder Slot leer sind, zeigt die Seite einen eigenen
    "House"-Hinweis statt einer Anzeige. Es wird dann nichts nachgeladen.
    ========================================================================= */
@@ -23,6 +28,8 @@ window.ARCADE_ADS = {
     top: "",
     inline: "",
     bottom: "",
+    // Werbefläche in den vier Spielmenüs (Startseite der Spiele).
+    menu: "",
   },
 
   // Einwilligung: ohne Zustimmung wird kein AdSense-Skript geladen.

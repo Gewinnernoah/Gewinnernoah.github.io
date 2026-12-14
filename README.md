@@ -10,7 +10,8 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | `index.html` | Startseite mit allen Spielen |
 | `styles.css` | Das ganze Design, keine externen Schriften |
 | `ads.config.js` | Werbe-Konfiguration (Publisher-ID, Slots, Ersatz-Inhalte) |
-| `ads.js` | Lädt AdSense erst nach Zustimmung, sonst eigener Hinweis |
+| `ads.js` | Startseite: lädt AdSense erst nach Zustimmung, sonst eigener Hinweis |
+| `arcade-ads.js` | Spielseiten: gleiche Einwilligung und Konfiguration wie die Startseite |
 | `datenschutz.html` | Datenschutzerklärung |
 | `impressum.html` | Impressum (Felder noch ausfüllen!) |
 | `404.html` | Fehlerseite mit Links zu allen Spielen |
@@ -34,13 +35,37 @@ GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also nur:
 3. In `index.html` eine weitere Spielkarte kopieren und Titel, Text, Bild und
    Link anpassen.
 
+## Werbung in den Spielen
+
+Alle vier Spiele zeigen im Hauptmenü eine Werbefläche. Sie nutzen dieselbe
+Datei `/ads.config.js` und dieselbe Einwilligung wie die Startseite
+(`localStorage: arcade.consent.v1`). Eine Zustimmung auf der Startseite gilt
+damit auch im Spiel und umgekehrt, weil alle Seiten auf derselben Domain
+liegen.
+
+Im Spiel steht dafür nur das hier:
+
+```html
+<div class="game-ad" data-arcade-ad="menu"></div>
+<script src="/ads.config.js" defer></script>
+<script src="/arcade-ads.js" defer></script>
+```
+
+Die Spielseiten laden die beiden Dateien über den Domain-Wurzelpfad aus
+diesem Repository. Darum einmal hier eintragen, nicht viermal. Für die
+Spielmenüs gilt der Slot `menu`; wenn er leer bleibt, wird `top` benutzt.
+
+Ohne Zustimmung erscheint statt einer Anzeige ein Hinweis auf ein anderes
+Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
+
 ## Werbung einschalten
 
 1. Konto bei [Google AdSense](https://www.google.com/adsense/start/) anlegen.
    Als Website `gewinnernoah.github.io` eintragen.
 2. Nach der Freischaltung in `ads.config.js`:
    - `client` auf die eigene Publisher-ID setzen (`ca-pub-…`),
-   - in `slots` die IDs der drei Anzeigenblöcke eintragen (`top`, `inline`, `bottom`).
+   - in `slots` die IDs der Anzeigenblöcke eintragen (`top`, `inline`, `bottom`,
+     optional `menu` für die Spielmenüs).
 3. `ads.txt.example` in `ads.txt` umbenennen und die Publisher-ID einsetzen.
    Die Datei muss im Wurzelverzeichnis der Domain liegen — hier ist sie das.
 4. Prüfen: Bei „Zustimmen“ lädt `pagead2.googlesyndication.com`, bei
