@@ -65,6 +65,21 @@
 
   var PROMOS = [
     {
+      name: "PULS",
+      href: "https://gewinnernoah.github.io/puls/",
+      path: "/puls/",
+    },
+    {
+      name: "Gridline",
+      href: "https://gewinnernoah.github.io/gridline/",
+      path: "/gridline/",
+    },
+    {
+      name: "GLUTKERN",
+      href: "https://gewinnernoah.github.io/glutkern/",
+      path: "/glutkern/",
+    },
+    {
       name: "Neon Nook",
       href: "https://gewinnernoah.github.io/neon-nook/",
       path: "/neon-nook/",

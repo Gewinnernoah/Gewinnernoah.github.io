@@ -15,18 +15,21 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | `ads.js` | Startseite: lädt AdSense erst nach Zustimmung, sonst eigener Hinweis |
 | `arcade-ads.js` | Spielseiten: gleiche Einwilligung und Konfiguration wie die Startseite |
 | `spielstaende.html` | Spielstände als Code sichern und auf ein anderes Gerät bringen |
-| `spielstaende.js` | Export und Import der vier Spielstände |
+| `spielstaende.js` | Export und Import der sieben Spielstände |
 | `arcade-saves.js` | Kleiner „Saves“-Link in den Spielmenüs |
 | `datenschutz.html` | Datenschutzerklärung |
 | `impressum.html` | Impressum (Felder noch ausfüllen!) |
 | `404.html` | Fehlerseite mit Links zu allen Spielen |
-| `assets/` | Titelbilder der vier Spiele |
+| `assets/` | Titelbilder der sieben Spiele |
 | `.nojekyll` | Schaltet die Jekyll-Verarbeitung ab |
 
 ## Spiele
 
 | Spiel | Adresse | Repository |
 | --- | --- | --- |
+| PULS | https://gewinnernoah.github.io/puls/ | `puls` |
+| Gridline | https://gewinnernoah.github.io/gridline/ | `gridline` |
+| GLUTKERN | https://gewinnernoah.github.io/glutkern/ | `glutkern` |
 | Neon Nook | https://gewinnernoah.github.io/neon-nook/ | `neon-nook` |
 | Blackout Stage | https://gewinnernoah.github.io/blackout-stage/ | `blackout-stage` |
 | HiveBreaker | https://gewinnernoah.github.io/hivebreaker/ | `hivebreaker` |
@@ -42,10 +45,10 @@ GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also nur:
 
 ## Spielstände
 
-Alle vier Spiele speichern lokal im Browser. Unter
+Alle sieben Spiele speichern lokal im Browser. Unter
 **https://gewinnernoah.github.io/spielstaende.html** gibt es dazu einen Code:
 
-- Jedes Spiel einzeln oder alle vier zusammen exportieren.
+- Jedes Spiel einzeln oder alle sieben zusammen exportieren.
 - Code kopieren oder als Textdatei speichern.
 - Auf einem anderen Gerät einfügen und importieren. Der Import ersetzt den
   vorhandenen Stand der betroffenen Spiele.
@@ -58,7 +61,7 @@ veränderte Codes. Die Spiele verlinken die Seite über `arcade-saves.js` mit
 
 ## Werbung in den Spielen
 
-Alle vier Spiele zeigen im Hauptmenü eine Werbefläche. Sie nutzen dieselbe
+Alle sieben Spiele zeigen im Hauptmenü eine Werbefläche. Sie nutzen dieselbe
 Datei `/ads.config.js` und dieselbe Einwilligung wie die Startseite
 (`localStorage: arcade.consent.v1`). Eine Zustimmung auf der Startseite gilt
 damit auch im Spiel und umgekehrt, weil alle Seiten auf derselben Domain
@@ -74,7 +77,7 @@ Im Spiel steht dafür nur das hier:
 ```
 
 Die Spielseiten laden die drei Dateien über den Domain-Wurzelpfad aus
-diesem Repository. Darum einmal hier eintragen, nicht viermal. Für die
+diesem Repository. Darum einmal hier eintragen, nicht pro Spiel. Für die
 Spielmenüs gilt der Slot `menu`; wenn er leer bleibt, wird `top` benutzt.
 
 Ohne Zustimmung erscheint statt einer Anzeige ein Hinweis auf ein anderes
@@ -111,7 +114,7 @@ eigene Hinweis.
 - [x] AdSense-Konto anlegen und IDs eintragen.
 - [ ] Zertifizierte CMP in AdSense aktivieren (EU/UK/CH).
 - [x] `ads.txt` aus der Vorlage erzeugen.
-- [ ] Prüfen, ob die Spiele unter ihrem Unterpfad laden (relative Pfade!).
+- [x] Prüfen, ob die Spiele unter ihrem Unterpfad laden (relative Pfade!).
 
 ## Lokal ansehen
 

@@ -29,7 +29,7 @@ window.ARCADE_ADS = {
     top: "1687818198",
     inline: "1687818198",
     bottom: "8532282357",
-    // Werbefläche in den vier Spielmenüs (Startseite der Spiele).
+    // Werbefläche in den Spielmenüs (Startseite der Spiele).
     menu: "1687818198",
   },
 
@@ -45,6 +45,27 @@ window.ARCADE_ADS = {
   house: [
     {
       kicker: "NEU IN DER ARCADE",
+      title: "PULS",
+      text: "Drück den Drop, bau dein Studio und remix deinen Sound.",
+      href: "https://gewinnernoah.github.io/puls/",
+      cta: "Studio starten",
+    },
+    {
+      kicker: "NEU IN DER ARCADE",
+      title: "Gridline",
+      text: "Straßen ziehen, Bezirke planen, eine Metropole bauen.",
+      href: "https://gewinnernoah.github.io/gridline/",
+      cta: "Stadt planen",
+    },
+    {
+      kicker: "NEU IN DER ARCADE",
+      title: "GLUTKERN",
+      text: "Schmiede Funken, wecke Maschinen und halte die Glut am Leben.",
+      href: "https://gewinnernoah.github.io/glutkern/",
+      cta: "Ofen entfachen",
+    },
+    {
+      kicker: "KLEINES SPIEL, GROSSE NACHT",
       title: "Boo & Breakfast",
       text: "Ein Spukhotel bauen, Geister beherbergen und den Grand Revenant verwöhnen.",
       href: "https://gewinnernoah.github.io/boo-and-breakfast/",
@@ -63,6 +84,13 @@ window.ARCADE_ADS = {
       text: "Auto-Feuer, Dash, Upgrades. Wie lange hältst du den Schwarm auf?",
       href: "https://gewinnernoah.github.io/hivebreaker/",
       cta: "Losspielen",
+    },
+    {
+      kicker: "TECHNIK, PUBLIKUM, DRAMA",
+      title: "Blackout Stage",
+      text: "Die Show läuft, die Technik zickt. Rette den Abend, bevor das Publikum geht.",
+      href: "https://gewinnernoah.github.io/blackout-stage/",
+      cta: "Show retten",
     },
   ],
 };

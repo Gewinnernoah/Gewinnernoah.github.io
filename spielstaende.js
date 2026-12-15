@@ -52,6 +52,30 @@
         return fmt(stats.bestGuests) + " Gäste · " + fmt(stats.runs) + " Läufe";
       },
     },
+    {
+      id: "glutkern",
+      key: "glutkern.save",
+      name: "GLUTKERN",
+      summary: function (data) {
+        return fmt(data.lifetime) + " Funken · " + fmt(data.shards) + " Kernsplitter";
+      },
+    },
+    {
+      id: "gridline",
+      key: "gridline.save.v1",
+      name: "Gridline",
+      summary: function (data) {
+        return fmt(data.peak) + " Einwohner · " + fmt(data.money) + " $";
+      },
+    },
+    {
+      id: "puls",
+      key: "puls.save.v1",
+      name: "PULS",
+      summary: function (data) {
+        return fmt(data.lifetime) + " Hörer · " + fmt(data.platin) + " Platin";
+      },
+    },
   ];
 
   var listEl = document.getElementById("saves-list");
