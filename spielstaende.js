@@ -63,9 +63,17 @@
     {
       id: "gridline",
       key: "gridline.save.v1",
+      extraKeys: ["gridline.best.v1"],
       name: "Gridline",
-      summary: function (data) {
-        return fmt(data.peak) + " Einwohner · " + fmt(data.money) + " $";
+      summary: function (data, extra) {
+        var best = int(extra["gridline.best.v1"]);
+        if (data) {
+          var peak = int(data.peak);
+          return (
+            fmt(peak) + " Einwohner · Bestwert " + fmt(best > peak ? best : peak)
+          );
+        }
+        return "Bestwert " + fmt(best) + " Einwohner";
       },
     },
     {
@@ -73,7 +81,8 @@
       key: "puls.save.v1",
       name: "PULS",
       summary: function (data) {
-        return fmt(data.lifetime) + " Hörer · " + fmt(data.platin) + " Platin";
+        var platin = data.platinEarned != null ? data.platinEarned : data.platin;
+        return fmt(data.lifetime) + " Hörer · " + fmt(platin) + " Platin";
       },
     },
   ];
@@ -120,6 +129,50 @@
     } catch (err) {
       return null;
     }
+  }
+
+  /* Einige Spiele speichern neben dem Stand noch kleine Zusatzwerte, etwa
+     Gridlines Bestwert. Sie liegen als roher Text im Browserspeicher. */
+  function readExtras(game) {
+    var out = {};
+    var keys = game.extraKeys || [];
+    for (var i = 0; i < keys.length; i += 1) {
+      try {
+        var value = window.localStorage.getItem(keys[i]);
+        if (typeof value === "string" && value.length > 0 && value.length <= MAX_BYTES) {
+          out[keys[i]] = value;
+        }
+      } catch (err) {
+        /* Speicher blockiert */
+      }
+    }
+    return out;
+  }
+
+  function gameState(game) {
+    var data = readGame(game);
+    var extra = readExtras(game);
+    return {
+      data: data,
+      extra: extra,
+      has: !!data || Object.keys(extra).length > 0,
+    };
+  }
+
+  function payloadExtras(payload, game) {
+    var out = {};
+    var all = payload.extra;
+    var keys = game.extraKeys || [];
+    if (!all || typeof all !== "object" || Array.isArray(all)) return out;
+    var entry = all[game.id];
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return out;
+    for (var i = 0; i < keys.length; i += 1) {
+      var value = entry[keys[i]];
+      if (typeof value === "string" && value.length > 0 && value.length <= MAX_BYTES) {
+        out[keys[i]] = value;
+      }
+    }
+    return out;
   }
 
   function setStatus(node, message, tone) {
@@ -227,7 +280,7 @@
 
   /* ------------------------------ list ------------------------------- */
 
-  function makeRow(game, data) {
+  function makeRow(game, state) {
     var row = document.createElement("li");
     row.className = "save-row";
 
@@ -239,7 +292,9 @@
 
     var summary = document.createElement("p");
     summary.className = "save-summary";
-    summary.textContent = data ? game.summary(data) : "Noch kein Spielstand";
+    summary.textContent = state.has
+      ? game.summary(state.data, state.extra)
+      : "Noch kein Spielstand";
 
     copy.appendChild(title);
     copy.appendChild(summary);
@@ -248,11 +303,11 @@
     button.type = "button";
     button.className = "btn btn-quiet";
     button.textContent = "Code";
-    button.disabled = !data;
+    button.disabled = !state.has;
     button.setAttribute("data-export", game.id);
     button.setAttribute(
       "aria-label",
-      data ? "Code für " + game.name + " erzeugen" : "Kein Spielstand für " + game.name
+      state.has ? "Code für " + game.name + " erzeugen" : "Kein Spielstand für " + game.name
     );
 
     row.appendChild(copy);
@@ -264,7 +319,7 @@
     if (!listEl) return;
     listEl.replaceChildren();
     for (var i = 0; i < GAMES.length; i += 1) {
-      listEl.appendChild(makeRow(GAMES[i], readGame(GAMES[i])));
+      listEl.appendChild(makeRow(GAMES[i], gameState(GAMES[i])));
     }
   }
 
@@ -302,14 +357,16 @@
 
   function exportGames(ids) {
     var saves = {};
+    var extra = {};
     var names = [];
 
     for (var i = 0; i < ids.length; i += 1) {
       var game = byId(ids[i]);
       if (!game) continue;
-      var data = readGame(game);
-      if (!data) continue;
-      saves[game.id] = data;
+      var state = gameState(game);
+      if (!state.has) continue;
+      if (state.data) saves[game.id] = state.data;
+      if (Object.keys(state.extra).length) extra[game.id] = state.extra;
       names.push(game.name);
     }
 
@@ -318,12 +375,14 @@
       return;
     }
 
-    var code = encode({
+    var payload = {
       app: APP,
       v: 1,
       at: Date.now(),
       saves: saves,
-    });
+    };
+    if (Object.keys(extra).length) payload.extra = extra;
+    var code = encode(payload);
 
     codeEl.value = code;
     copyBtn.disabled = false;
@@ -365,9 +424,16 @@
 
     var targets = [];
     for (var i = 0; i < GAMES.length; i += 1) {
-      var data = payload.saves[GAMES[i].id];
-      if (data && typeof data === "object" && !Array.isArray(data)) {
-        targets.push(GAMES[i]);
+      var game = GAMES[i];
+      var data = payload.saves[game.id];
+      var validData = data && typeof data === "object" && !Array.isArray(data);
+      var extra = payloadExtras(payload, game);
+      if (validData || Object.keys(extra).length) {
+        targets.push({
+          game: game,
+          data: validData ? data : null,
+          extra: extra,
+        });
       }
     }
 
@@ -376,8 +442,8 @@
       return;
     }
 
-    var replaces = targets.some(function (game) {
-      return !!readGame(game);
+    var replaces = targets.some(function (target) {
+      return gameState(target.game).has;
     });
     if (replaces) {
       var ok = window.confirm(
@@ -391,20 +457,38 @@
 
     var names = [];
     for (var j = 0; j < targets.length; j += 1) {
-      var game = targets[j];
-      var raw;
-      try {
-        raw = JSON.stringify(payload.saves[game.id]);
-      } catch (err) {
-        continue;
+      var target = targets[j];
+      var targetGame = target.game;
+      var added = false;
+
+      if (target.data) {
+        var raw;
+        try {
+          raw = JSON.stringify(target.data);
+        } catch (err) {
+          raw = "";
+        }
+        if (raw && raw.length <= MAX_BYTES) {
+          try {
+            window.localStorage.setItem(targetGame.key, raw);
+            added = true;
+          } catch (err) {
+            /* Speicher voll oder blockiert */
+          }
+        }
       }
-      if (!raw || raw.length > MAX_BYTES) continue;
-      try {
-        window.localStorage.setItem(game.key, raw);
-        names.push(game.name);
-      } catch (err) {
-        /* Speicher voll oder blockiert */
+
+      var extraKeys = Object.keys(target.extra);
+      for (var k = 0; k < extraKeys.length; k += 1) {
+        try {
+          window.localStorage.setItem(extraKeys[k], target.extra[extraKeys[k]]);
+          added = true;
+        } catch (err) {
+          /* Speicher voll oder blockiert */
+        }
       }
+
+      if (added) names.push(targetGame.name);
     }
 
     if (!names.length) {

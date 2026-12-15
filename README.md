@@ -36,12 +36,17 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | Boo & Breakfast | https://gewinnernoah.github.io/boo-and-breakfast/ | `boo-and-breakfast` |
 
 Jedes Spiel liegt in einem eigenen Repository. In dessen Einstellungen ist
-GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also nur:
+GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also:
 
 1. Repository mit `index.html`, `src/` und `styles.css` anlegen.
 2. Pages auf `main` / `/` einschalten.
-3. In `index.html` eine weitere Spielkarte kopieren und Titel, Text, Bild und
-   Link anpassen.
+3. In `hub/index.html` eine Spielkarte und den JSON-LD-Eintrag ergänzen, ein
+   Titelbild unter `hub/assets/` ablegen und das Spiel in `hub/404.html`
+   verlinken.
+4. In `hub/spielstaende.js` Speicher-Schlüssel und Zusammenfassung eintragen,
+   falls das Spiel einen Spielstand speichert.
+5. In `hub/ads.config.js` (`house`) und `hub/arcade-ads.js` (`PROMOS`) den
+   Eintrag ergänzen, damit das Spiel in Ersatz-Hinweisen auftaucht.
 
 ## Spielstände
 
@@ -54,8 +59,9 @@ Alle sieben Spiele speichern lokal im Browser. Unter
   vorhandenen Stand der betroffenen Spiele.
 
 Der Code ist `ARCADE-SAVE-1.<Prüfsumme>.<Base64>`. Er enthält nur die
-localStorage-Objekte der Spiele, keinen Namen und keine Gerätekennung. Es gibt
-keinen Server und kein Konto. Die Prüfsumme erkennt abgeschnittene oder
+localStorage-Objekte der Spiele, keinen Namen und keine Gerätekennung. Bei
+Gridline nimmt er zusätzlich den Bestwert mit, auch wenn gerade keine Stadt
+läuft. Es gibt keinen Server und kein Konto. Die Prüfsumme erkennt abgeschnittene oder
 veränderte Codes. Die Spiele verlinken die Seite über `arcade-saves.js` mit
 „Saves“ im Hauptmenü; auf anderen Hosts bleibt der Platz leer.
 
@@ -71,14 +77,18 @@ Im Spiel steht dafür nur das hier:
 
 ```html
 <div class="game-ad" data-arcade-ad="menu"></div>
+<span data-arcade-saves></span>
 <script src="/ads.config.js" defer></script>
 <script src="/ads-core.js" defer></script>
 <script src="/arcade-ads.js" defer></script>
+<script src="/arcade-saves.js" defer></script>
 ```
 
-Die Spielseiten laden die drei Dateien über den Domain-Wurzelpfad aus
+Die Spielseiten laden die vier Dateien über den Domain-Wurzelpfad aus
 diesem Repository. Darum einmal hier eintragen, nicht pro Spiel. Für die
 Spielmenüs gilt der Slot `menu`; wenn er leer bleibt, wird `top` benutzt.
+`arcade-saves.js` füllt die markierte Stelle mit dem Link zu
+`/spielstaende.html`, aber nur auf der Arcade-Domain.
 
 Ohne Zustimmung erscheint statt einer Anzeige ein Hinweis auf ein anderes
 Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.

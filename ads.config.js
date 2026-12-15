@@ -41,7 +41,7 @@ window.ARCADE_ADS = {
   // Einwilligung: ohne Zustimmung wird kein AdSense-Skript geladen.
   consentRequired: true,
 
-  // Ersatz-Inhalte, solange keine Anzeige läuft. Werden reihum gezeigt.
+  // Ersatz-Inhalte für die drei Flächen der Startseite (top, inline, bottom).
   house: [
     {
       kicker: "NEU IN DER ARCADE",
@@ -63,34 +63,6 @@ window.ARCADE_ADS = {
       text: "Schmiede Funken, wecke Maschinen und halte die Glut am Leben.",
       href: "https://gewinnernoah.github.io/glutkern/",
       cta: "Ofen entfachen",
-    },
-    {
-      kicker: "KLEINES SPIEL, GROSSE NACHT",
-      title: "Boo & Breakfast",
-      text: "Ein Spukhotel bauen, Geister beherbergen und den Grand Revenant verwöhnen.",
-      href: "https://gewinnernoah.github.io/boo-and-breakfast/",
-      cta: "Anspielen",
-    },
-    {
-      kicker: "KLEINES SPIEL, GROSSE NACHT",
-      title: "Neon Nook",
-      text: "Sieben Nächte, ein Dach, ein Nachtmarkt. Hältst du das Licht an?",
-      href: "https://gewinnernoah.github.io/neon-nook/",
-      cta: "Jetzt spielen",
-    },
-    {
-      kicker: "FÜR KURZE PAUSEN",
-      title: "HiveBreaker",
-      text: "Auto-Feuer, Dash, Upgrades. Wie lange hältst du den Schwarm auf?",
-      href: "https://gewinnernoah.github.io/hivebreaker/",
-      cta: "Losspielen",
-    },
-    {
-      kicker: "TECHNIK, PUBLIKUM, DRAMA",
-      title: "Blackout Stage",
-      text: "Die Show läuft, die Technik zickt. Rette den Abend, bevor das Publikum geht.",
-      href: "https://gewinnernoah.github.io/blackout-stage/",
-      cta: "Show retten",
     },
   ],
 };
