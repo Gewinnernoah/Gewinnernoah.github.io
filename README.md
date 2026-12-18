@@ -49,6 +49,9 @@ GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also:
    falls das Spiel einen Spielstand speichert.
 5. In `hub/ads.config.js` (`house`) und `hub/arcade-ads.js` (`PROMOS`) den
    Eintrag ergänzen, damit das Spiel in Ersatz-Hinweisen auftaucht.
+6. Im Hauptmenü prüfen, ob Werbefläche und „Saves“-Link sichtbar sind. Bei
+   stark gedämpften Fußzeilen braucht `.arcade-saves-link` eine eigene,
+   lesbare Farbe (siehe `prisma/styles.css`).
 
 ## Spielstände
 
