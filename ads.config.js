@@ -45,24 +45,24 @@ window.ARCADE_ADS = {
   house: [
     {
       kicker: "NEU IN DER ARCADE",
+      title: "LEITSTELLE NORD",
+      text: "Nimm Notrufe an, schicke Rettungswagen, Feuerwehr und Polizei und halte die Stadt über fünf Schichten.",
+      href: "https://gewinnernoah.github.io/leitstelle-nord/",
+      cta: "Schicht starten",
+    },
+    {
+      kicker: "AUS DER ARCADE",
       title: "KÖNIGSNACHT",
       text: "Ein ruhiges Schachspiel mit vollwertigem Gegner, Uhr und Notierung.",
       href: "https://gewinnernoah.github.io/koenigsnacht/",
       cta: "Partie beginnen",
     },
     {
-      kicker: "NEU IN DER ARCADE",
+      kicker: "AUS DER ARCADE",
       title: "PRISMA",
       text: "Drehe Spiegel, teile Licht und wecke farbige Kristalle in 40 Rätseln.",
       href: "https://gewinnernoah.github.io/prisma/",
       cta: "Licht entfachen",
-    },
-    {
-      kicker: "AUS DER ARCADE",
-      title: "PULS",
-      text: "Drück den Drop, bau dein Studio und remix deinen Sound.",
-      href: "https://gewinnernoah.github.io/puls/",
-      cta: "Studio starten",
     },
   ],
 };

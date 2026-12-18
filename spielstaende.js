@@ -110,6 +110,25 @@
         return fmt(ids.length) + " Rätsel · " + fmt(stars) + " Sterne";
       },
     },
+    {
+      id: "leitstelle-nord",
+      key: "leitstelle.save",
+      name: "LEITSTELLE NORD",
+      summary: function (data) {
+        var progress = data.progress || {};
+        var best = progress.bestStars;
+        if (!best || typeof best !== "object" || Array.isArray(best)) best = {};
+        var ids = Object.keys(best);
+        var stars = 0;
+        var shifts = 0;
+        for (var i = 0; i < ids.length; i += 1) {
+          var count = int(best[ids[i]]);
+          if (count > 0) shifts += 1;
+          stars += count;
+        }
+        return fmt(shifts) + " Schichten · " + fmt(stars) + " Sterne";
+      },
+    },
   ];
 
   var listEl = document.getElementById("saves-list");

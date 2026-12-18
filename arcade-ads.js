@@ -65,6 +65,11 @@
 
   var PROMOS = [
     {
+      name: "LEITSTELLE NORD",
+      href: "https://gewinnernoah.github.io/leitstelle-nord/",
+      path: "/leitstelle-nord/",
+    },
+    {
       name: "KÖNIGSNACHT",
       href: "https://gewinnernoah.github.io/koenigsnacht/",
       path: "/koenigsnacht/",
