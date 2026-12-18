@@ -129,6 +129,14 @@
         return fmt(shifts) + " Schichten · " + fmt(stars) + " Sterne";
       },
     },
+    {
+      id: "turmwache",
+      key: "turmwache.v1",
+      name: "Turmwache",
+      summary: function (data) {
+        return fmt(data.wins) + " Siege · Beste Welle " + fmt(data.bestWave);
+      },
+    },
   ];
 
   var listEl = document.getElementById("saves-list");

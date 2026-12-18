@@ -45,6 +45,13 @@ window.ARCADE_ADS = {
   house: [
     {
       kicker: "NEU IN DER ARCADE",
+      title: "Turmwache",
+      text: "Stelle zwei Türme an den Pfad, rüste sie aus und halte acht Wellen lang das Herdfeuer am Brennen.",
+      href: "https://gewinnernoah.github.io/turmwache/",
+      cta: "Wache antreten",
+    },
+    {
+      kicker: "AUS DER ARCADE",
       title: "LEITSTELLE NORD",
       text: "Nimm Notrufe an, schicke Rettungswagen, Feuerwehr und Polizei und halte die Stadt über fünf Schichten.",
       href: "https://gewinnernoah.github.io/leitstelle-nord/",
@@ -56,13 +63,6 @@ window.ARCADE_ADS = {
       text: "Ein ruhiges Schachspiel mit vollwertigem Gegner, Uhr und Notierung.",
       href: "https://gewinnernoah.github.io/koenigsnacht/",
       cta: "Partie beginnen",
-    },
-    {
-      kicker: "AUS DER ARCADE",
-      title: "PRISMA",
-      text: "Drehe Spiegel, teile Licht und wecke farbige Kristalle in 40 Rätseln.",
-      href: "https://gewinnernoah.github.io/prisma/",
-      cta: "Licht entfachen",
     },
   ],
 };

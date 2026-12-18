@@ -15,18 +15,19 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | `ads.js` | Startseite: lädt AdSense erst nach Zustimmung, sonst eigener Hinweis |
 | `arcade-ads.js` | Spielseiten: gleiche Einwilligung und Konfiguration wie die Startseite |
 | `spielstaende.html` | Spielstände als Code sichern und auf ein anderes Gerät bringen |
-| `spielstaende.js` | Export und Import der zehn Spielstände |
+| `spielstaende.js` | Export und Import der elf Spielstände |
 | `arcade-saves.js` | Startseite-Knopf und „Saves“-Link in den Spielmenüs |
 | `datenschutz.html` | Datenschutzerklärung |
 | `impressum.html` | Impressum (Felder noch ausfüllen!) |
 | `404.html` | Fehlerseite mit Links zu allen Spielen |
-| `assets/` | Titelbilder der zehn Spiele |
+| `assets/` | Titelbilder der elf Spiele |
 | `.nojekyll` | Schaltet die Jekyll-Verarbeitung ab |
 
 ## Spiele
 
 | Spiel | Adresse | Repository |
 | --- | --- | --- |
+| Turmwache | https://gewinnernoah.github.io/turmwache/ | `turmwache` |
 | LEITSTELLE NORD | https://gewinnernoah.github.io/leitstelle-nord/ | `leitstelle-nord` |
 | KÖNIGSNACHT | https://gewinnernoah.github.io/koenigsnacht/ | `koenigsnacht` |
 | PRISMA | https://gewinnernoah.github.io/prisma/ | `prisma` |
@@ -56,10 +57,10 @@ GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also:
 
 ## Spielstände
 
-Alle zehn Spiele speichern lokal im Browser. Unter
+Alle elf Spiele speichern lokal im Browser. Unter
 **https://gewinnernoah.github.io/spielstaende.html** gibt es dazu einen Code:
 
-- Jedes Spiel einzeln oder alle zehn zusammen exportieren.
+- Jedes Spiel einzeln oder alle elf zusammen exportieren.
 - Code kopieren oder als Textdatei speichern.
 - Auf einem anderen Gerät einfügen und importieren. Der Import ersetzt den
   vorhandenen Stand der betroffenen Spiele.
@@ -75,7 +76,7 @@ Auf anderen Hosts bleibt der Platz leer.
 
 ## Werbung in den Spielen
 
-Alle zehn Spiele zeigen im Hauptmenü eine Werbefläche. Sie nutzen dieselbe
+Alle elf Spiele zeigen im Hauptmenü eine Werbefläche. Sie nutzen dieselbe
 Datei `/ads.config.js` und dieselbe Einwilligung wie die Startseite
 (`localStorage: arcade.consent.v1`). Eine Zustimmung auf der Startseite gilt
 damit auch im Spiel und umgekehrt, weil alle Seiten auf derselben Domain
