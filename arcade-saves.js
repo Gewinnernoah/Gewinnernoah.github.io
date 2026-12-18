@@ -24,18 +24,23 @@
     ? "Zurück zur Startseite der Arcade"
     : "Back to the arcade home page";
 
+  /* Der Knopf ist 32 px hoch, damit er auf Touch-Geräten gut zu treffen ist.
+     Die negativen vertikalen Abstände lassen die Fußzeile trotzdem so hoch
+     wie bisher, damit z. B. PRISMA in 1280x720 ohne Scrollen passt. */
   var style = document.createElement("style");
   style.textContent = [
     "[data-arcade-saves]{display:inline-flex;align-items:center;flex-wrap:nowrap}",
-    ".arcade-home-link{display:inline-flex;align-items:center;font:inherit;",
-    "font-size:max(11px,1em);line-height:1.35;color:#f4efe6;text-decoration:none;",
-    "white-space:nowrap;letter-spacing:inherit;padding:1px 8px;margin:-4px 8px -4px 0;",
-    "border:1px solid rgba(255,255,255,.42);border-radius:999px;",
-    "background:rgba(10,10,22,.42);opacity:.94;",
+    "[data-arcade-saves] .arcade-home-link{display:inline-flex;align-items:center;",
+    "justify-content:center;box-sizing:border-box;min-height:32px;font:inherit;",
+    "font-size:max(12px,1em);line-height:1;color:#f4efe6;text-decoration:none;",
+    "white-space:nowrap;letter-spacing:inherit;padding:0 11px;margin:-9px 8px -9px 0;",
+    "border:1px solid rgba(255,255,255,.48);border-radius:999px;",
+    "background:rgba(10,10,22,.55);opacity:.95;",
     "transition:opacity .15s ease,background-color .15s ease,border-color .15s ease}",
-    ".arcade-home-link:hover{opacity:1;background:rgba(255,255,255,.14);",
-    "border-color:rgba(255,255,255,.75)}",
-    ".arcade-home-link:focus-visible{outline:2px solid #ffd479;outline-offset:2px}",
+    "[data-arcade-saves] .arcade-home-link:hover{opacity:1;",
+    "background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.75)}",
+    "[data-arcade-saves] .arcade-home-link:focus-visible{outline:2px solid #ffd479;",
+    "outline-offset:2px}",
     ".arcade-saves-link{font:inherit;color:inherit;text-decoration:underline;",
     "text-underline-offset:3px;opacity:.85;white-space:nowrap;letter-spacing:inherit}",
     ".arcade-saves-link::before{content:'·';margin:0 6px 0 2px;opacity:.45;",
