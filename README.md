@@ -16,7 +16,7 @@ Die Übersichtsseite für alle Browser-Spiele. Läuft auf GitHub Pages unter
 | `arcade-ads.js` | Spielseiten: gleiche Einwilligung und Konfiguration wie die Startseite |
 | `spielstaende.html` | Spielstände als Code sichern und auf ein anderes Gerät bringen |
 | `spielstaende.js` | Export und Import der neun Spielstände |
-| `arcade-saves.js` | Kleiner „Saves“-Link in den Spielmenüs |
+| `arcade-saves.js` | Startseite-Knopf und „Saves“-Link in den Spielmenüs |
 | `datenschutz.html` | Datenschutzerklärung |
 | `impressum.html` | Impressum (Felder noch ausfüllen!) |
 | `404.html` | Fehlerseite mit Links zu allen Spielen |
@@ -49,9 +49,9 @@ GitHub Pages auf `main` / `/` gestellt. Ein neues Spiel braucht also:
    falls das Spiel einen Spielstand speichert.
 5. In `hub/ads.config.js` (`house`) und `hub/arcade-ads.js` (`PROMOS`) den
    Eintrag ergänzen, damit das Spiel in Ersatz-Hinweisen auftaucht.
-6. Im Hauptmenü prüfen, ob Werbefläche und „Saves“-Link sichtbar sind. Bei
-   stark gedämpften Fußzeilen braucht `.arcade-saves-link` eine eigene,
-   lesbare Farbe (siehe `prisma/styles.css`).
+6. Im Hauptmenü prüfen, ob Werbefläche, Startseite-Knopf und „Saves“-Link
+   sichtbar sind. Bei stark gedämpften Fußzeilen braucht `.arcade-saves-link`
+   eine eigene, lesbare Farbe (siehe `prisma/styles.css`).
 
 ## Spielstände
 
@@ -68,7 +68,9 @@ localStorage-Objekte der Spiele, keinen Namen und keine Gerätekennung. Bei
 Gridline nimmt er zusätzlich den Bestwert mit, auch wenn gerade keine Stadt
 läuft. Es gibt keinen Server und kein Konto. Die Prüfsumme erkennt abgeschnittene oder
 veränderte Codes. Die Spiele verlinken die Seite über `arcade-saves.js` mit
-„Saves“ im Hauptmenü; auf anderen Hosts bleibt der Platz leer.
+„Saves“ im Hauptmenü. Dieselbe Datei setzt dort einen Knopf zurück zur
+Startseite: „← Startseite“ auf deutschen und „← Home“ auf englischen Seiten.
+Auf anderen Hosts bleibt der Platz leer.
 
 ## Werbung in den Spielen
 
@@ -92,8 +94,8 @@ Im Spiel steht dafür nur das hier:
 Die Spielseiten laden die vier Dateien über den Domain-Wurzelpfad aus
 diesem Repository. Darum einmal hier eintragen, nicht pro Spiel. Für die
 Spielmenüs gilt der Slot `menu`; wenn er leer bleibt, wird `top` benutzt.
-`arcade-saves.js` füllt die markierte Stelle mit dem Link zu
-`/spielstaende.html`, aber nur auf der Arcade-Domain.
+`arcade-saves.js` füllt die markierte Stelle mit dem Knopf zu `/` und dem
+Link zu `/spielstaende.html`, aber nur auf der Arcade-Domain.
 
 Ohne Zustimmung erscheint statt einer Anzeige ein Hinweis auf ein anderes
 Spiel. „Werbe-Einstellungen“ steht unter jeder Fläche und im Datenschutz.
