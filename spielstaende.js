@@ -85,6 +85,31 @@
         return fmt(data.lifetime) + " Hörer · " + fmt(platin) + " Platin";
       },
     },
+    {
+      id: "koenigsnacht",
+      key: "koenigsnacht.save",
+      name: "KÖNIGSNACHT",
+      summary: function (data) {
+        var stats = data.stats || {};
+        return fmt(stats.games) + " Partien · " + fmt(stats.wins) + " Siege";
+      },
+    },
+    {
+      id: "prisma",
+      key: "prisma.save.v1",
+      name: "PRISMA",
+      summary: function (data) {
+        var levels = data.levels;
+        if (!levels || typeof levels !== "object" || Array.isArray(levels)) levels = {};
+        var ids = Object.keys(levels);
+        var stars = 0;
+        for (var i = 0; i < ids.length; i += 1) {
+          var entry = levels[ids[i]];
+          if (entry) stars += int(entry.stars);
+        }
+        return fmt(ids.length) + " Rätsel · " + fmt(stars) + " Sterne";
+      },
+    },
   ];
 
   var listEl = document.getElementById("saves-list");

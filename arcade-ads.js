@@ -65,6 +65,16 @@
 
   var PROMOS = [
     {
+      name: "KÖNIGSNACHT",
+      href: "https://gewinnernoah.github.io/koenigsnacht/",
+      path: "/koenigsnacht/",
+    },
+    {
+      name: "PRISMA",
+      href: "https://gewinnernoah.github.io/prisma/",
+      path: "/prisma/",
+    },
+    {
       name: "PULS",
       href: "https://gewinnernoah.github.io/puls/",
       path: "/puls/",
